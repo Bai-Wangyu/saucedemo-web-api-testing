@@ -1,0 +1,13 @@
+﻿用例编号,类型,模块,标题,优先级,前置条件,测试步骤,预期结果,执行状态,实际结果,关联缺陷,证据
+API-HEALTH-001,api,健康检查,健康检查接口可用,P0,Restful Booker 服务可访问,1. 发送 GET /ping；预期：返回 201,服务健康检查成功,passed,返回状态码 201，符合预期,,evidence/api/API-HEALTH-001.json
+API-BOOK-001,api,预订,查询预订列表,P0,Restful Booker 服务可访问,1. 发送 GET /booking；预期：返回 200 和预订编号数组,返回预订列表,passed,返回状态码 200，符合预期,,evidence/api/API-BOOK-001.json
+API-BOOK-002,api,预订,新建完整预订,P0,Restful Booker 服务可访问,1. 发送包含完整字段的 POST /booking；预期：返回 200、bookingid 和原预订内容,预订创建成功并捕获 booking_id,passed,返回状态码 200，符合预期,,evidence/api/API-BOOK-002.json
+API-BOOK-003,api,预订,查询刚创建的预订,P0,API-BOOK-002 已捕获 booking_id,1. 发送 GET /booking/${booking_id}；预期：返回 200 和刚创建的字段,能够查询新建预订,passed,返回状态码 200，符合预期,,evidence/api/API-BOOK-003.json
+API-AUTH-001,api,鉴权,使用公开测试凭据获取鉴权令牌,P0,使用官方文档公开测试凭据,1. 发送 POST /auth；预期：返回 200 和 token,成功获取临时 token 且证据中脱敏,passed,返回状态码 200，符合预期,,evidence/api/API-AUTH-001.json
+API-BOOK-004,api,预订,使用鉴权令牌完整更新预订,P0,已捕获 booking_id 和 token,1. 发送 PUT /booking/${booking_id}；预期：返回 200 和完整更新后的预订,预订全部字段更新成功,passed,返回状态码 200，符合预期,,evidence/api/API-BOOK-004.json
+API-BOOK-005,api,预订,使用鉴权令牌部分更新预订,P1,已捕获 booking_id 和 token,1. 发送 PATCH /booking/${booking_id} 修改 additionalneeds；预期：返回 200 且未提交字段保持不变,指定字段部分更新成功,passed,返回状态码 200，符合预期,,evidence/api/API-BOOK-005.json
+API-AUTH-002,api,鉴权,未鉴权更新预订,P0,已捕获 booking_id | 请求不携带 Cookie 或 Basic Auth,1. 发送未鉴权 PUT /booking/${booking_id}；预期：返回 403,未鉴权更新被拒绝,passed,返回状态码 403，符合预期,,evidence/api/API-AUTH-002.json
+API-BOOK-006,api,预订,删除已创建预订,P0,已捕获 booking_id 和 token,1. 发送 DELETE /booking/${booking_id}；预期：返回 201,预订删除成功,passed,返回状态码 201，符合预期,,evidence/api/API-BOOK-006.json
+API-BOOK-007,api,预订,查询已删除预订,P1,API-BOOK-006 已删除 booking_id,1. 发送 GET /booking/${booking_id}；预期：返回 404,已删除资源不可查询,passed,返回状态码 404，符合预期,,evidence/api/API-BOOK-007.json
+API-BOOK-008,api,预订,查询不存在的预订编号,P1,使用明显不存在的超大编号,1. 发送 GET /booking/999999999；预期：返回 404,不存在资源返回 404,passed,返回状态码 404，符合预期,,evidence/api/API-BOOK-008.json
+API-BOOK-009,api,预订,使用缺失必要字段的请求体创建预订,P1,Restful Booker 服务可访问,1. 只提交 firstname 字段到 POST /booking；预期：返回 400 且不创建预订,缺失必要字段的请求被拒绝,failed,返回状态码 500，预期为 [400],BUG-API-001,evidence/api/API-BOOK-009.json
