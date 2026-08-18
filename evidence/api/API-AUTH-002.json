@@ -1,0 +1,28 @@
+{
+  "case_id": "API-AUTH-002",
+  "request": {
+    "method": "PUT",
+    "url": "https://restful-booker.herokuapp.com/booking/3212",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "json_body": {
+      "firstname": "Unauthorized",
+      "lastname": "Update",
+      "totalprice": 1,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-09-01",
+        "checkout": "2026-09-02"
+      },
+      "additionalneeds": "None"
+    }
+  },
+  "response": {
+    "status_code": 403,
+    "elapsed_ms": 1107,
+    "body_excerpt": "Forbidden"
+  },
+  "status": "passed",
+  "actual_result": "返回状态码 403，符合预期"
+}

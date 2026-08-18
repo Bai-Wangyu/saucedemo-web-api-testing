@@ -1,0 +1,18 @@
+{
+  "case_id": "API-BOOK-006",
+  "request": {
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/3212",
+    "headers": {
+      "Cookie": "<redacted>"
+    },
+    "json_body": null
+  },
+  "response": {
+    "status_code": 201,
+    "elapsed_ms": 1001,
+    "body_excerpt": "Created"
+  },
+  "status": "passed",
+  "actual_result": "返回状态码 201，符合预期"
+}

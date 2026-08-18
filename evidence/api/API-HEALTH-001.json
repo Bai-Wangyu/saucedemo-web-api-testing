@@ -1,0 +1,16 @@
+{
+  "case_id": "API-HEALTH-001",
+  "request": {
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/ping",
+    "headers": {},
+    "json_body": null
+  },
+  "response": {
+    "status_code": 201,
+    "elapsed_ms": 1101,
+    "body_excerpt": "Created"
+  },
+  "status": "passed",
+  "actual_result": "返回状态码 201，符合预期"
+}

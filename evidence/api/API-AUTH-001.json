@@ -1,0 +1,21 @@
+{
+  "case_id": "API-AUTH-001",
+  "request": {
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/auth",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "json_body": {
+      "username": "admin",
+      "password": "<redacted>"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "elapsed_ms": 1085,
+    "body_excerpt": "{\"token\":\"<redacted>\"}"
+  },
+  "status": "passed",
+  "actual_result": "返回状态码 200，符合预期"
+}

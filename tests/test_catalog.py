@@ -50,19 +50,15 @@ class TestCatalogTests(unittest.TestCase):
         self.assertIn("不存在", titles)
         self.assertIn("缺失", titles)
 
-    def test_catalog_starts_without_execution_or_defects(self):
-        self.assertEqual(self.data.executions, [])
-        self.assertEqual(self.data.defects, [])
+    def test_catalog_summary_accounts_for_every_case(self):
+        summary = self.data.summary()
+        self.assertEqual(summary["total"], 37)
         self.assertEqual(
-            self.data.summary(),
-            {
-                "total": 37,
-                "passed": 0,
-                "failed": 0,
-                "blocked": 0,
-                "not_run": 37,
-                "defects": 0,
-            },
+            summary["passed"]
+            + summary["failed"]
+            + summary["blocked"]
+            + summary["not_run"],
+            summary["total"],
         )
 
 

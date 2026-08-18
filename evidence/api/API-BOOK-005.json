@@ -1,0 +1,22 @@
+{
+  "case_id": "API-BOOK-005",
+  "request": {
+    "method": "PATCH",
+    "url": "https://restful-booker.herokuapp.com/booking/3212",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Cookie": "<redacted>"
+    },
+    "json_body": {
+      "additionalneeds": "Dinner"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "elapsed_ms": 1089,
+    "body_excerpt": "{\"firstname\":\"Jiaxin\",\"lastname\":\"Fan\",\"totalprice\":399,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2026-09-02\",\"checkout\":\"2026-09-05\"},\"additionalneeds\":\"Dinner\"}"
+  },
+  "status": "passed",
+  "actual_result": "返回状态码 200，符合预期"
+}

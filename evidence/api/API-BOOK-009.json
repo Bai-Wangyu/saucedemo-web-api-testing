@@ -1,0 +1,21 @@
+{
+  "case_id": "API-BOOK-009",
+  "request": {
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "json_body": {
+      "firstname": "OnlyName"
+    }
+  },
+  "response": {
+    "status_code": 500,
+    "elapsed_ms": 5909,
+    "body_excerpt": "Internal Server Error"
+  },
+  "status": "failed",
+  "actual_result": "返回状态码 500，预期为 [400]"
+}
