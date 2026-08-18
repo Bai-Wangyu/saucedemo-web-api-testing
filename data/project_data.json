@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "公开电商系统 Web 与接口测试实践",
+    "project_type": "个人项目",
+    "web_target": "https://www.saucedemo.com/",
+    "api_target": "https://restful-booker.herokuapp.com/",
+    "executed_on": "2026-08-18"
+  },
+  "test_cases": [
+    {
+      "id": "WEB-LGN-001",
+      "kind": "web",
+      "module": "登录",
+      "title": "标准账号使用正确密码登录",
+      "priority": "P0",
+      "preconditions": ["打开 SauceDemo 登录页", "使用页面公开测试账号 standard_user"],
+      "steps": [{"index": 1, "action": "输入 standard_user 和公开密码 secret_sauce 后点击 Login", "expected": "进入商品列表页"}],
+      "expected_result": "登录成功并进入商品列表页"
+    },
+    {
+      "id": "WEB-LGN-002",
+      "kind": "web",
+      "module": "登录",
+      "title": "标准账号使用错误密码登录",
+      "priority": "P1",
+      "preconditions": ["打开 SauceDemo 登录页"],
+      "steps": [{"index": 1, "action": "输入 standard_user 和错误密码 wrong_password 后点击 Login", "expected": "停留在登录页并显示用户名或密码不匹配提示"}],
+      "expected_result": "登录被拒绝且错误提示明确"
+    },
+    {
+      "id": "WEB-LGN-003",
+      "kind": "web",
+      "module": "登录",
+      "title": "用户名为空时登录",
+      "priority": "P1",
+      "preconditions": ["打开 SauceDemo 登录页"],
+      "steps": [{"index": 1, "action": "用户名留空，输入 secret_sauce 后点击 Login", "expected": "显示 Username is required 提示"}],
+      "expected_result": "登录被拒绝并提示用户名必填"
+    },
+    {
+      "id": "WEB-LGN-004",
+      "kind": "web",
+      "module": "登录",
+      "title": "密码为空时登录",
+      "priority": "P1",
+      "preconditions": ["打开 SauceDemo 登录页"],
+      "steps": [{"index": 1, "action": "输入 standard_user，密码留空后点击 Login", "expected": "显示 Password is required 提示"}],
+      "expected_result": "登录被拒绝并提示密码必填"
+    },
+    {
+      "id": "WEB-LGN-005",
+      "kind": "web",
+      "module": "登录",
+      "title": "锁定账号登录",
+      "priority": "P1",
+      "preconditions": ["打开 SauceDemo 登录页", "使用页面公开测试账号 locked_out_user"],
+      "steps": [{"index": 1, "action": "输入 locked_out_user 和 secret_sauce 后点击 Login", "expected": "停留在登录页并显示账号被锁定提示"}],
+      "expected_result": "锁定账号不能登录且提示原因明确"
+    },
+    {
+      "id": "WEB-INV-001",
+      "kind": "web",
+      "module": "商品",
+      "title": "商品列表完整加载",
+      "priority": "P0",
+      "preconditions": ["使用 standard_user 登录"],
+      "steps": [{"index": 1, "action": "查看商品列表中的名称、图片、描述、价格和按钮", "expected": "六个商品卡片完整显示且字段不为空"}],
+      "expected_result": "商品列表显示六个信息完整的商品"
+    },
+    {
+      "id": "WEB-INV-002",
+      "kind": "web",
+      "module": "商品",
+      "title": "商品名称按 A 到 Z 排序",
+      "priority": "P1",
+      "preconditions": ["使用 standard_user 登录"],
+      "steps": [{"index": 1, "action": "在排序下拉框选择 Name (A to Z)", "expected": "商品名称按字母升序排列"}],
+      "expected_result": "名称排序结果为 A 到 Z"
+    },
+    {
+      "id": "WEB-INV-003",
+      "kind": "web",
+      "module": "商品",
+      "title": "商品名称按 Z 到 A 排序",
+      "priority": "P1",
+      "preconditions": ["使用 standard_user 登录"],
+      "steps": [{"index": 1, "action": "在排序下拉框选择 Name (Z to A)", "expected": "商品名称按字母降序排列"}],
+      "expected_result": "名称排序结果为 Z 到 A"
+    },
+    {
+      "id": "WEB-INV-004",
+      "kind": "web",
+      "module": "商品",
+      "title": "商品价格从低到高排序",
+      "priority": "P1",
+      "preconditions": ["使用 standard_user 登录"],
+      "steps": [{"index": 1, "action": "在排序下拉框选择 Price (low to high)", "expected": "商品价格按数值升序排列"}],
+      "expected_result": "最低价商品在前且价格单调递增"
+    },
+    {
+      "id": "WEB-INV-005",
+      "kind": "web",
+      "module": "商品",
+      "title": "商品价格从高到低排序",
+      "priority": "P1",
+      "preconditions": ["使用 standard_user 登录"],
+      "steps": [{"index": 1, "action": "在排序下拉框选择 Price (high to low)", "expected": "商品价格按数值降序排列"}],
+      "expected_result": "最高价商品在前且价格单调递减"
+    },
+    {
+      "id": "WEB-INV-006",
+      "kind": "web",
+      "module": "商品",
+      "title": "从列表进入商品详情并返回",
+      "priority": "P1",
+      "preconditions": ["使用 standard_user 登录"],
+      "steps": [
+        {"index": 1, "action": "点击 Sauce Labs Backpack 商品名称", "expected": "进入对应商品详情页"},
+        {"index": 2, "action": "点击 Back to products", "expected": "返回商品列表页"}
+      ],
+      "expected_result": "详情页商品信息一致且可返回列表"
+    },
+    {
+      "id": "WEB-CART-001",
+      "kind": "web",
+      "module": "购物车",
+      "title": "从商品列表添加单个商品",
+      "priority": "P0",
+      "preconditions": ["使用 standard_user 登录", "购物车为空"],
+      "steps": [{"index": 1, "action": "点击 Sauce Labs Backpack 的 Add to cart", "expected": "按钮变为 Remove 且购物车角标为 1"}],
+      "expected_result": "单个商品成功加入购物车"
+    },
+    {
+      "id": "WEB-CART-002",
+      "kind": "web",
+      "module": "购物车",
+      "title": "连续添加多个不同商品",
+      "priority": "P0",
+      "preconditions": ["使用 standard_user 登录", "购物车为空"],
+      "steps": [{"index": 1, "action": "分别添加 Backpack、Bike Light 和 Bolt T-Shirt", "expected": "三个按钮变为 Remove 且购物车角标为 3"}],
+      "expected_result": "三个不同商品均加入购物车"
+    },
+    {
+      "id": "WEB-CART-003",
+      "kind": "web",
+      "module": "购物车",
+      "title": "从商品列表移除商品",
+      "priority": "P1",
+      "preconditions": ["商品列表中已添加 Sauce Labs Backpack"],
+      "steps": [{"index": 1, "action": "点击 Backpack 的 Remove", "expected": "按钮恢复为 Add to cart 且角标数量减少"}],
+      "expected_result": "商品从购物车移除"
+    },
+    {
+      "id": "WEB-CART-004",
+      "kind": "web",
+      "module": "购物车",
+      "title": "从购物车页面移除商品",
+      "priority": "P1",
+      "preconditions": ["购物车中已有 Sauce Labs Backpack"],
+      "steps": [{"index": 1, "action": "进入购物车并点击 Backpack 的 Remove", "expected": "购物车列表不再显示该商品且角标消失"}],
+      "expected_result": "购物车页面可以移除商品"
+    },
+    {
+      "id": "WEB-CART-005",
+      "kind": "web",
+      "module": "购物车",
+      "title": "购物车角标与商品数量一致",
+      "priority": "P0",
+      "preconditions": ["使用 standard_user 登录", "购物车为空"],
+      "steps": [{"index": 1, "action": "添加两个不同商品后进入购物车", "expected": "角标为 2 且购物车显示两个商品行"}],
+      "expected_result": "角标数量与购物车商品行数量一致"
+    },
+    {
+      "id": "WEB-CART-006",
+      "kind": "web",
+      "module": "购物车",
+      "title": "从购物车继续购物",
+      "priority": "P2",
+      "preconditions": ["已进入购物车页面"],
+      "steps": [{"index": 1, "action": "点击 Continue Shopping", "expected": "返回商品列表且已选商品状态保留"}],
+      "expected_result": "能够返回商品列表并保留购物车状态"
+    },
+    {
+      "id": "WEB-CHK-001",
+      "kind": "web",
+      "module": "结算",
+      "title": "填写完整收货信息进入订单确认",
+      "priority": "P0",
+      "preconditions": ["购物车中至少有一个商品", "进入 Checkout: Your Information 页面"],
+      "steps": [{"index": 1, "action": "输入 First Name=Jiaxin、Last Name=Fan、Postal Code=400000 后点击 Continue", "expected": "进入 Checkout: Overview 页面"}],
+      "expected_result": "完整信息通过校验并进入订单确认"
+    },
+    {
+      "id": "WEB-CHK-002",
+      "kind": "web",
+      "module": "结算",
+      "title": "姓名为空时继续结算",
+      "priority": "P1",
+      "preconditions": ["进入 Checkout: Your Information 页面"],
+      "steps": [{"index": 1, "action": "First Name 留空，填写其他字段后点击 Continue", "expected": "停留当前页并显示 First Name is required"}],
+      "expected_result": "名字必填校验生效"
+    },
+    {
+      "id": "WEB-CHK-003",
+      "kind": "web",
+      "module": "结算",
+      "title": "姓氏为空时继续结算",
+      "priority": "P1",
+      "preconditions": ["进入 Checkout: Your Information 页面"],
+      "steps": [{"index": 1, "action": "Last Name 留空，填写其他字段后点击 Continue", "expected": "停留当前页并显示 Last Name is required"}],
+      "expected_result": "姓氏必填校验生效"
+    },
+    {
+      "id": "WEB-CHK-004",
+      "kind": "web",
+      "module": "结算",
+      "title": "邮编为空时继续结算",
+      "priority": "P1",
+      "preconditions": ["进入 Checkout: Your Information 页面"],
+      "steps": [{"index": 1, "action": "Postal Code 留空，填写其他字段后点击 Continue", "expected": "停留当前页并显示 Postal Code is required"}],
+      "expected_result": "邮编必填校验生效"
+    },
+    {
+      "id": "WEB-CHK-005",
+      "kind": "web",
+      "module": "结算",
+      "title": "确认页商品与价格信息正确",
+      "priority": "P0",
+      "preconditions": ["购物车中有两个商品", "已进入 Checkout: Overview"],
+      "steps": [{"index": 1, "action": "核对商品名称、单价、Item total、Tax 和 Total", "expected": "商品与购物车一致且 Total 等于 Item total 加 Tax"}],
+      "expected_result": "确认页商品与金额计算一致"
+    },
+    {
+      "id": "WEB-CHK-006",
+      "kind": "web",
+      "module": "结算",
+      "title": "完成订单后显示成功提示",
+      "priority": "P0",
+      "preconditions": ["已进入 Checkout: Overview 页面"],
+      "steps": [{"index": 1, "action": "点击 Finish", "expected": "显示 Checkout: Complete 和 Thank you for your order"}],
+      "expected_result": "订单完成页显示成功信息"
+    },
+    {
+      "id": "WEB-FLT-001",
+      "kind": "web",
+      "module": "故障场景",
+      "title": "故障账号商品图片与商品信息对应",
+      "priority": "P2",
+      "preconditions": ["使用页面公开故障账号 problem_user 登录"],
+      "steps": [{"index": 1, "action": "逐一对比商品卡片的图片替代文本、商品名称和详情页", "expected": "每个商品图片与对应商品信息一致"}],
+      "expected_result": "商品图片与商品名称一一对应"
+    },
+    {
+      "id": "WEB-FLT-002",
+      "kind": "web",
+      "module": "故障场景",
+      "title": "故障账号结算流程能够正常提交",
+      "priority": "P2",
+      "preconditions": ["使用页面公开故障账号 error_user 登录", "购物车中已有商品"],
+      "steps": [{"index": 1, "action": "进入结算页，填写完整收货信息并点击 Continue", "expected": "进入 Checkout: Overview 页面"}],
+      "expected_result": "完整收货信息可以正常提交"
+    },
+    {
+      "id": "API-HEALTH-001",
+      "kind": "api",
+      "module": "健康检查",
+      "title": "健康检查接口可用",
+      "priority": "P0",
+      "preconditions": ["Restful Booker 服务可访问"],
+      "steps": [{"index": 1, "action": "发送 GET /ping", "expected": "返回 201"}],
+      "expected_result": "服务健康检查成功",
+      "api_request": {"method": "GET", "path": "/ping", "expected_status": [201]}
+    },
+    {
+      "id": "API-BOOK-001",
+      "kind": "api",
+      "module": "预订",
+      "title": "查询预订列表",
+      "priority": "P0",
+      "preconditions": ["Restful Booker 服务可访问"],
+      "steps": [{"index": 1, "action": "发送 GET /booking", "expected": "返回 200 和预订编号数组"}],
+      "expected_result": "返回预订列表",
+      "api_request": {"method": "GET", "path": "/booking", "expected_status": [200]}
+    },
+    {
+      "id": "API-BOOK-002",
+      "kind": "api",
+      "module": "预订",
+      "title": "新建完整预订",
+      "priority": "P0",
+      "preconditions": ["Restful Booker 服务可访问"],
+      "steps": [{"index": 1, "action": "发送包含完整字段的 POST /booking", "expected": "返回 200、bookingid 和原预订内容"}],
+      "expected_result": "预订创建成功并捕获 booking_id",
+      "api_request": {
+        "method": "POST",
+        "path": "/booking",
+        "headers": {"Content-Type": "application/json", "Accept": "application/json"},
+        "json_body": {"firstname": "Jiaxin", "lastname": "Fan", "totalprice": 299, "depositpaid": true, "bookingdates": {"checkin": "2026-09-01", "checkout": "2026-09-03"}, "additionalneeds": "Breakfast"},
+        "expected_status": [200]
+      }
+    },
+    {
+      "id": "API-BOOK-003",
+      "kind": "api",
+      "module": "预订",
+      "title": "查询刚创建的预订",
+      "priority": "P0",
+      "preconditions": ["API-BOOK-002 已捕获 booking_id"],
+      "steps": [{"index": 1, "action": "发送 GET /booking/${booking_id}", "expected": "返回 200 和刚创建的字段"}],
+      "expected_result": "能够查询新建预订",
+      "api_request": {"method": "GET", "path": "/booking/${booking_id}", "headers": {"Accept": "application/json"}, "expected_status": [200]}
+    },
+    {
+      "id": "API-AUTH-001",
+      "kind": "api",
+      "module": "鉴权",
+      "title": "使用公开测试凭据获取鉴权令牌",
+      "priority": "P0",
+      "preconditions": ["使用官方文档公开测试凭据"],
+      "steps": [{"index": 1, "action": "发送 POST /auth", "expected": "返回 200 和 token"}],
+      "expected_result": "成功获取临时 token 且证据中脱敏",
+      "api_request": {"method": "POST", "path": "/auth", "headers": {"Content-Type": "application/json"}, "json_body": {"username": "admin", "password": "password123"}, "expected_status": [200]}
+    },
+    {
+      "id": "API-BOOK-004",
+      "kind": "api",
+      "module": "预订",
+      "title": "使用鉴权令牌完整更新预订",
+      "priority": "P0",
+      "preconditions": ["已捕获 booking_id 和 token"],
+      "steps": [{"index": 1, "action": "发送 PUT /booking/${booking_id}", "expected": "返回 200 和完整更新后的预订"}],
+      "expected_result": "预订全部字段更新成功",
+      "api_request": {
+        "method": "PUT",
+        "path": "/booking/${booking_id}",
+        "headers": {"Content-Type": "application/json", "Accept": "application/json", "Cookie": "token=${token}"},
+        "json_body": {"firstname": "Jiaxin", "lastname": "Fan", "totalprice": 399, "depositpaid": false, "bookingdates": {"checkin": "2026-09-02", "checkout": "2026-09-05"}, "additionalneeds": "Late checkout"},
+        "expected_status": [200]
+      }
+    },
+    {
+      "id": "API-BOOK-005",
+      "kind": "api",
+      "module": "预订",
+      "title": "使用鉴权令牌部分更新预订",
+      "priority": "P1",
+      "preconditions": ["已捕获 booking_id 和 token"],
+      "steps": [{"index": 1, "action": "发送 PATCH /booking/${booking_id} 修改 additionalneeds", "expected": "返回 200 且未提交字段保持不变"}],
+      "expected_result": "指定字段部分更新成功",
+      "api_request": {"method": "PATCH", "path": "/booking/${booking_id}", "headers": {"Content-Type": "application/json", "Accept": "application/json", "Cookie": "token=${token}"}, "json_body": {"additionalneeds": "Dinner"}, "expected_status": [200]}
+    },
+    {
+      "id": "API-AUTH-002",
+      "kind": "api",
+      "module": "鉴权",
+      "title": "未鉴权更新预订",
+      "priority": "P0",
+      "preconditions": ["已捕获 booking_id", "请求不携带 Cookie 或 Basic Auth"],
+      "steps": [{"index": 1, "action": "发送未鉴权 PUT /booking/${booking_id}", "expected": "返回 403"}],
+      "expected_result": "未鉴权更新被拒绝",
+      "api_request": {"method": "PUT", "path": "/booking/${booking_id}", "headers": {"Content-Type": "application/json"}, "json_body": {"firstname": "Unauthorized", "lastname": "Update", "totalprice": 1, "depositpaid": false, "bookingdates": {"checkin": "2026-09-01", "checkout": "2026-09-02"}, "additionalneeds": "None"}, "expected_status": [403]}
+    },
+    {
+      "id": "API-BOOK-006",
+      "kind": "api",
+      "module": "预订",
+      "title": "删除已创建预订",
+      "priority": "P0",
+      "preconditions": ["已捕获 booking_id 和 token"],
+      "steps": [{"index": 1, "action": "发送 DELETE /booking/${booking_id}", "expected": "返回 201"}],
+      "expected_result": "预订删除成功",
+      "api_request": {"method": "DELETE", "path": "/booking/${booking_id}", "headers": {"Cookie": "token=${token}"}, "expected_status": [201]}
+    },
+    {
+      "id": "API-BOOK-007",
+      "kind": "api",
+      "module": "预订",
+      "title": "查询已删除预订",
+      "priority": "P1",
+      "preconditions": ["API-BOOK-006 已删除 booking_id"],
+      "steps": [{"index": 1, "action": "发送 GET /booking/${booking_id}", "expected": "返回 404"}],
+      "expected_result": "已删除资源不可查询",
+      "api_request": {"method": "GET", "path": "/booking/${booking_id}", "expected_status": [404]}
+    },
+    {
+      "id": "API-BOOK-008",
+      "kind": "api",
+      "module": "预订",
+      "title": "查询不存在的预订编号",
+      "priority": "P1",
+      "preconditions": ["使用明显不存在的超大编号"],
+      "steps": [{"index": 1, "action": "发送 GET /booking/999999999", "expected": "返回 404"}],
+      "expected_result": "不存在资源返回 404",
+      "api_request": {"method": "GET", "path": "/booking/999999999", "expected_status": [404]}
+    },
+    {
+      "id": "API-BOOK-009",
+      "kind": "api",
+      "module": "预订",
+      "title": "使用缺失必要字段的请求体创建预订",
+      "priority": "P1",
+      "preconditions": ["Restful Booker 服务可访问"],
+      "steps": [{"index": 1, "action": "只提交 firstname 字段到 POST /booking", "expected": "返回 400 且不创建预订"}],
+      "expected_result": "缺失必要字段的请求被拒绝",
+      "api_request": {"method": "POST", "path": "/booking", "headers": {"Content-Type": "application/json", "Accept": "application/json"}, "json_body": {"firstname": "OnlyName"}, "expected_status": [400]}
+    }
+  ],
+  "executions": [],
+  "defects": []
+}
