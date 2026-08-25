@@ -65,6 +65,20 @@ class ReportingTests(unittest.TestCase):
         self.assertIn("个人项目", readme)
         self.assertIn("Web 用例尚未执行", readme)
         self.assertIn("接口测试已实际执行", readme)
+        self.assertIn(
+            "https://github.com/Bai-Wangyu/saucedemo-web-api-testing/"
+            "actions/workflows/unit-tests.yml",
+            readme,
+        )
+        for expected in (
+            "23 Unit Tests",
+            "Python 3.12",
+            "python -m pip install -r requirements.txt",
+            "公开练习系统提供的测试数据",
+            "secret-token",
+            "<redacted>",
+        ):
+            self.assertIn(expected, readme)
 
     def test_public_reports_do_not_claim_employment_or_core_ownership(self):
         public_text = "\n".join(
