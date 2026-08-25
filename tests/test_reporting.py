@@ -24,7 +24,9 @@ class ReportingTests(unittest.TestCase):
     def test_case_csv_counts_match_project_catalog(self):
         rows = []
         for name in ("web-test-cases.csv", "api-test-cases.csv"):
-            with (self.output_root / "docs" / name).open(
+            csv_path = self.output_root / "docs" / name
+            self.assertNotIn(b"\r\n", csv_path.read_bytes())
+            with csv_path.open(
                 encoding="utf-8-sig", newline=""
             ) as handle:
                 rows.extend(csv.DictReader(handle))

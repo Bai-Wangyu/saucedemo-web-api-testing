@@ -51,7 +51,11 @@ def _write_case_csv(
 ) -> None:
     latest = data.latest_executions()
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=CSV_FIELDS,
+            lineterminator="\n",
+        )
         writer.writeheader()
         for case in data.test_cases:
             if case.kind == kind:
