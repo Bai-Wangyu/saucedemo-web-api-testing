@@ -1253,8 +1253,8 @@
       "title": "创建预订缺失必要字段时返回 500 而非客户端错误",
       "source": "observed",
       "severity": "minor",
-      "priority": "P1",
-      "status": "confirmed",
+      "priority": "P2",
+      "status": "open",
       "environment": "Restful Booker 公开测试 API，2026-08-18",
       "precondition": "服务可访问，请求 Content-Type 为 application/json",
       "steps": [

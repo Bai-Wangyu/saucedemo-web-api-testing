@@ -67,25 +67,25 @@ def _render_test_plan(data: ProjectData) -> str:
 
 ## 项目说明
 
-- 项目性质：{data.project.project_type}
-- 执行日期：{data.project.executed_on.isoformat()}
+- 项目性质：{data.project.project_type}（学习复现）
+- 仓库记录日期：{data.project.executed_on.isoformat()}
 - Web 对象：{data.project.web_target}
 - API 对象：{data.project.api_target}
 
 ## 测试范围
 
-- Web：登录、商品、购物车、结算和练习站点预置故障场景，共 25 条设计用例。
-- API：健康检查、查询、新建、鉴权、完整更新、部分更新、删除及异常参数，共 12 条执行用例。
+- Web：登录、商品、购物车、结算和练习站点预置故障场景，共 25 条用例材料，尚未亲自执行。
+- API：健康检查、查询、新建、鉴权、完整更新、部分更新、删除及异常参数，共 12 条用例材料；仓库保留历史执行记录，仍需本人复现。
 
 ## 测试方法
 
-- Web 用例使用等价类、边界值和场景法设计。
-- API 用例使用 Python 标准库发送 HTTP 请求，校验状态码并记录脱敏后的响应摘要。
+- Web 用例使用等价类、场景法和错误推测法设计。
+- API 脚本使用 Python 标准库发送 HTTP 请求，当前主要校验状态码，并记录脱敏后的响应摘要。
 - 失败用例至少复测一次；只有稳定复现且与预期不符的问题才登记为缺陷。
 
 ## 当前限制
 
-Web 浏览器控制插件在启动阶段出现可信路径配置错误，因此 Web 用例尚未执行，也没有生成 Web 截图。接口测试已实际执行，相关证据位于 `evidence/api/`。
+Web 用例尚未亲自执行，当前不能形成 Web 功能测试结论。API 目录中的执行记录和证据属于仓库已有材料，需要在本人重跑、理解并保留证据后，才能作为个人实测成果。
 """
 
 
@@ -104,6 +104,7 @@ def _render_defect_report(data: ProjectData) -> str:
                 f"- 严重级别：{defect.severity.value}",
                 f"- 优先级：{defect.priority.value}",
                 f"- 状态：{defect.status.value}",
+                "- 说明：该异常为仓库已有记录，待本人复现和产品确认，不能称为本人发现或产品方已确认缺陷。",
                 f"- 环境：{defect.environment}",
                 f"- 前置条件：{defect.precondition}",
                 "- 复现步骤：",
@@ -137,20 +138,20 @@ def _render_summary(data: ProjectData) -> str:
 - 失败：{summary['failed']}
 - 阻塞：{summary['blocked']}
 - 未执行：{summary['not_run']}
-- 已确认缺陷：{summary['defects']}
+- 待确认异常：{summary['defects']}
 
 ## 分项结果
 
-- API：设计 12 条，实际执行 {api_executed} 条；最新结果为 11 条通过、1 条失败。
-- Web：设计 25 条，实际执行 {web_executed} 条；因浏览器插件启动错误，Web 用例尚未执行。
+- API：设计 12 条，仓库已有两轮执行记录；按每条用例最新记录统计为 11 条通过、1 条失败。这些历史记录不能作为个人实测成果。
+- Web：设计 25 条，个人实际执行 0 条；Web 用例尚未亲自执行。
 
 ## 主要发现
 
-Restful Booker 的正常 CRUD、鉴权和删除后查询流程符合预期。缺失必要字段的创建请求两次均返回 500，而预期为可识别的客户端错误，已登记为 `BUG-API-001`。
+仓库记录显示，Restful Booker 的正常 CRUD、鉴权和删除后查询流程符合预期；缺失必要字段的创建请求两次均返回 500，而预期为可识别的客户端错误。该现象登记为 `BUG-API-001`，状态为 open，待本人复现和产品确认。
 
 ## 结论与限制
 
-接口测试已形成可复查的请求响应证据，测试数据通过 Pydantic 校验。当前结论只覆盖公开练习 API；Web 部分仅完成用例设计，不能据此声称已完成浏览器功能测试。
+当前数据描述的是仓库已有材料，不等同于候选人的个人执行成果。API 证据可供复现时参考；Web 部分仅有用例设计，不能据此声称已完成浏览器功能测试。
 """
 
 
@@ -160,15 +161,15 @@ def _render_readme(data: ProjectData) -> str:
 
 [![23 Unit Tests](https://github.com/Bai-Wangyu/saucedemo-web-api-testing/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/Bai-Wangyu/saucedemo-web-api-testing/actions/workflows/unit-tests.yml)
 
-这是一个用于应届生软件测试作品展示的个人项目，覆盖测试计划、用例设计、接口执行、证据脱敏、缺陷记录、Pydantic 数据校验和自动化回归。测试对象均为公开练习系统，不涉及真实交易或真实用户数据。
+这是一个用于学习和复现软件测试流程的学习复现项目，包含测试计划、用例设计、基础接口执行脚本、证据脱敏、Pydantic 数据校验和报告生成。测试对象均为公开练习系统，不涉及真实交易或真实用户数据。
 
 ## 当前结果
 
-- 共设计 {summary['total']} 条用例：25 条 Web 功能用例和 12 条 API 用例。
-- 接口测试已实际执行：最新结果 11 条通过、1 条失败。
-- 已确认 1 条可稳定复现的 API 异常处理缺陷。
-- Web 用例尚未执行：浏览器控制插件在启动阶段出现可信路径配置错误，因此没有伪造通过结果或截图。
-- 23 项单元测试当前全部通过，推送后由 GitHub Actions 自动复跑。
+- 共整理 {summary['total']} 条用例材料：25 条 Web 功能用例和 12 条 API 用例。
+- API 目录保留 12 条用例的两轮历史执行记录，按最新记录统计为 11 条通过、1 条失败；这些是仓库已有的历史记录，不能作为个人实测成果。
+- 记录 1 条可复现异常记录，状态为待确认。
+- Web 用例尚未亲自执行，因此不写通过数、浏览器环境、截图或个人缺陷结论。
+- CI 配置可运行 23 项内部单元测试；在本机安装依赖并亲自跑通前，不把它作为个人能力成果。
 
 ## 技术栈
 
@@ -189,8 +190,8 @@ python -m scripts.validate_project_data data/project_data.json
 - `data/project_data.json`：唯一结构化事实源。
 - `docs/test-plan.md`：测试范围、方法和限制。
 - `docs/web-test-cases.csv`：Web 功能测试用例。
-- `docs/api-test-cases.csv`：API 测试用例及实际结果。
-- `docs/defect-report.md`：可复现缺陷记录。
+- `docs/api-test-cases.csv`：API 测试用例及仓库历史结果。
+- `docs/defect-report.md`：待本人复现的异常记录。
 - `docs/test-summary.md`：由校验数据生成的测试总结。
 - `evidence/api/`：脱敏后的 API 请求响应证据。
 - `scripts/`：Pydantic 校验、API 执行和报告生成脚本。
@@ -216,7 +217,7 @@ python -m scripts.render_reports
 
 ## 真实性说明
 
-项目不包含虚构的任职或组织经历。报告中的统计由 `project_data.json` 生成；接口失败项经过两次复测。25 条 Web 用例保持 `not_run`，没有被写成已通过。
+仓库用于学习复现，不包含任职或组织经历。报告中的统计由 `project_data.json` 生成；只有本人重新执行、理解并保留证据后，才能在面试中作为个人实践说明。25 条 Web 用例保持 `not_run`，没有被写成已通过。
 """
 
 

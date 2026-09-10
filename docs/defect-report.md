@@ -4,8 +4,9 @@
 
 - 来源：observed
 - 严重级别：minor
-- 优先级：P1
-- 状态：confirmed
+- 优先级：P2
+- 状态：open
+- 说明：该异常为仓库已有记录，待本人复现和产品确认，不能称为本人发现或产品方已确认缺陷。
 - 环境：Restful Booker 公开测试 API，2026-08-18
 - 前置条件：服务可访问，请求 Content-Type 为 application/json
 - 复现步骤：

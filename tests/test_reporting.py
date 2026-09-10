@@ -61,12 +61,26 @@ class ReportingTests(unittest.TestCase):
         self.assertIn("未执行：25", summary)
         self.assertIn("BUG-API-001", defect_report)
 
-    def test_readme_labels_personal_project_and_web_execution_limit(self):
+    def test_readme_labels_learning_reproduction_and_personal_limits(self):
         readme = (self.output_root / "README.md").read_text(encoding="utf-8")
+        plan = (self.output_root / "docs" / "test-plan.md").read_text(
+            encoding="utf-8"
+        )
+        summary = (self.output_root / "docs" / "test-summary.md").read_text(
+            encoding="utf-8"
+        )
+        defect_report = (
+            self.output_root / "docs" / "defect-report.md"
+        ).read_text(encoding="utf-8")
 
-        self.assertIn("个人项目", readme)
-        self.assertIn("Web 用例尚未执行", readme)
-        self.assertIn("接口测试已实际执行", readme)
+        self.assertIn("学习复现项目", readme)
+        self.assertIn("Web 用例尚未亲自执行", readme)
+        self.assertIn("仓库已有的历史记录", readme)
+        self.assertIn("不能作为个人实测成果", readme)
+        self.assertIn("可复现异常记录", readme)
+        self.assertNotIn("自动化回归", readme)
+        self.assertNotIn("已确认 1 条", readme)
+        self.assertNotIn("浏览器控制插件", readme)
         self.assertIn(
             "https://github.com/Bai-Wangyu/saucedemo-web-api-testing/"
             "actions/workflows/unit-tests.yml",
@@ -81,6 +95,21 @@ class ReportingTests(unittest.TestCase):
             "<redacted>",
         ):
             self.assertIn(expected, readme)
+
+        self.assertIn("等价类、场景法和错误推测法", plan)
+        self.assertIn("Web 用例尚未亲自执行", plan)
+        self.assertNotIn("边界值", plan)
+        self.assertNotIn("浏览器控制插件", plan)
+        self.assertIn("待确认异常：1", summary)
+        self.assertIn("仓库已有两轮执行记录", summary)
+        self.assertIn("不能作为个人实测成果", summary)
+        self.assertNotIn("已确认缺陷", summary)
+        self.assertNotIn("浏览器插件启动错误", summary)
+
+        self.assertIn("优先级：P2", defect_report)
+        self.assertIn("状态：open", defect_report)
+        self.assertIn("待本人复现和产品确认", defect_report)
+        self.assertNotIn("状态：confirmed", defect_report)
 
     def test_public_reports_do_not_claim_employment_or_core_ownership(self):
         public_text = "\n".join(
